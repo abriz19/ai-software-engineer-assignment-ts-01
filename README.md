@@ -58,6 +58,40 @@ Create `EXPLANATION.md` (max 250 words) containing:
 - **Why does your fix solve it?**
 - **One realistic case / edge case your tests still don’t cover**
 
+## Running Tests Locally
+
+**Prerequisites**
+
+- Node.js 20.x (or a compatible, actively supported LTS version)
+- npm 9.x or later
+
+Install dependencies and run the test suite:
+
+```bash
+npm install
+npm test
+```
+
+## Running Tests with Docker
+
+Build the image (from the project root):
+
+```bash
+docker build -t my-assignment .
+```
+
+Run the tests in a clean, containerized environment:
+
+```bash
+docker run --rm my-assignment
+```
+
+If you change the container `CMD` in the future, you can always invoke tests explicitly:
+
+```bash
+docker run --rm my-assignment npm test
+```
+
 ## Submission
 
 - Submit a public GitHub repository URL containing your solution to the Google form link provided.
