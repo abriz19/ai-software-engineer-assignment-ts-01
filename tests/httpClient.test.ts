@@ -30,4 +30,17 @@ describe("HttpClient OAuth2 behavior", () => {
 
     expect(resp.headers.Authorization).toBe("Bearer fresh-token");
   });
+
+  test("api=true refreshes when token is a non-OAuth2Token value", () => {
+    const c = new HttpClient();
+
+    c.oauth2Token = {
+      accessToken: "restored",
+      expiresAt: Math.floor(Date.now() / 1000) + 60,
+    };
+
+    const resp = c.request("GET", "/me", { api: true });
+
+    expect(resp.headers.Authorization).toBe("Bearer fresh-token");
+  });
 });
